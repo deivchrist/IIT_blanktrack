@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semana 6 - Fabricación Digital: Corte Láser</title>
+    
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/semanas.css">
+</head>
+<body>
+    
+    <header class="main-header">
+        <nav class="navbar">
+            <div class="nav-logo">
+                <a href="../index.html#hero"> 
+                    <img src="../images/logo-posture.png" alt="Logo de Posture" class="logo-image">
+                    POSTURE
+                </a>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="../index.html#intro" class="nav-link">Introducción</a></li>
+                <li class="nav-item"><a href="../index.html#concepto" class="nav-link">Concepto</a></li>
+                <li class="nav-item dropdown">
+                    <a href="../index.html#semanas" class="nav-link">Semanas &#9662;</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="semana4.html">SEMANA 4</a></li>
+                        <li><a href="semana6.html">SEMANA 6</a></li>
+                        <li><a href="semana8.html">SEMANA 8</a></li>
+                        <li><a href="semana10.html">SEMANA 10</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item"><a href="../index.html#integrantes" class="nav-link">Integrantes</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        
+        <section class="page-hero">
+            <div class="container">
+                <h1>Semana 6: Fabricación Digital (Corte Láser)</h1>
+                <h2>Del Diseño 2D al Prototipo Físico</h2>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div class="container">
+                
+                <p class="intro-paragraph">
+                    La Semana 6 fue nuestro bautismo de fuego en la <strong>fabricación digital sustractiva</strong>. El objetivo era claro: aprender a convertir un diseño 2D en un objeto 3D funcional usando la cortadora láser. Este ejercicio fue clave para entender cómo funciona el ensamblaje, las tolerancias del material (kerf) y, sobre todo, la técnica de las <strong>bisagras flexibles</strong> (living hinges) para curvar madera.
+                </p>
+
+                <hr class="section-divider">
+
+                <h3>1. La Preparación: Del Vector al Layout</h3>
+                <p>
+                    Para esta práctica, diseñamos una caja circular con tapa (proyecto "BlankTrack") que ponía a prueba todas las técnicas. El diseño se preparó en un software vectorial y se dividió en tres piezas clave:
+                </p>
+                <ul>
+                    <li><strong>Tapa Superior:</strong> Círculo con el logo "BlankTrack" para <strong>grabado (raster)</strong> y pestañas de encastre.</li>
+                    <li><strong>Base Inferior:</strong> Círculo con el logo "Tecsup" (también grabado) y las ranuras para la pared.</li>
+                    <li><strong>Pared Lateral Flexible:</strong> La pieza más importante. Un rectángulo con un patrón de cortes (living hinge) que permite que el MDF rígido de 3mm se doble como si fuera flexible.</li>
+                </ul>
+                
+                <h4 class="subsection-title">Layout de Corte Final</h4>
+                <p>Este es el archivo vectorial que enviamos a la máquina. Las líneas rojas (con un grosor mínimo de 0.01mm) indican <strong>corte</strong> y las áreas negras sólidas indican <strong>grabado</strong>.</p>
+                
+                <img src="../images/Captura de pantalla 2025-11-05 a la(s) 6.41.04 p. m..png" alt="Layout vectorial 2D para corte láser" class="content-image">
+                <p class="image-caption">Archivo 2D final, optimizado para una plancha de MDF.</p>
+                
+                <hr class="section-divider">
+
+                <h3>2. El Proceso: Fabricación y Ensamblaje</h3>
+                <p>
+                    Llevamos el archivo al taller y configuramos la máquina. El proceso se divide en dos operaciones:
+                </p>
+                
+                <div class="doc-layout">
+                    <div class="doc-text">
+                        <h4 class="subsection-title">Grabado y Corte en Acción</h4>
+                        <p>
+                            Primero, la máquina realiza el <strong>grabado (raster)</strong>. Se mueve de lado a lado como una impresora, quemando la superficie del MDF para crear los logos. Es la parte más lenta del proceso.
+                        </p>
+                        <p>
+                            Segundo, la máquina realiza el <strong>corte (vector)</strong>. El láser sigue las líneas rojas a alta potencia para cortar las piezas. Aquí es donde se crea la magia de la bisagra flexible, con cortes precisos y rápidos.
+                        </p>
+                    </div>
+                    <div class="doc-media">
+                        <div class="image-grid-2">
+                            <img src="../images/lacortadorala...ndousada.jpeg" alt="Cortadora láser trabajando en el grabado" class="content-image">
+                            <img src="../images/cortalsertrabajando.jpeg" alt="Láser cortando la bisagra flexible" class="content-image">
+                        </div>
+                        <p class="image-caption">La máquina en pleno funcionamiento, primero grabando y luego cortando.</p>
+                    </div>
+                </div>
+
+                <div class="doc-layout doc-layout-reverse">
+                    <div class="doc-media">
+                         <img src="../images/tiempoduracion.jpeg" alt="Software de la cortadora láser mostrando el tiempo" class="content-image">
+                        <p class="image-caption">El software (RDWorks) mostrando el tiempo de trabajo estimado.</p>
+                    </div>
+                    <div class="doc-text">
+                        <h4 class="subsection-title">Tiempos y Parámetros</h4>
+                        <p>
+                            El software de la cortadora nos dio una estimación del tiempo total. Como se ve en la captura, el grabado de los logos consume la mayor parte del tiempo, mientras que el corte vectorial es increíblemente rápido.
+                        </p>
+                        <p>
+                            Ajustar los parámetros de <strong>potencia y velocidad</strong> fue crucial: suficiente potencia para cortar el MDF de 3mm de una sola pasada, pero no tanta como para quemar excesivamente los bordes.
+                        </p>
+                    </div>
+                </div>
+
+                <hr class="section-divider">
+                
+                <h4 class="subsection-title">Resultado Final: La Caja "BlankTrack" Ensamblada</h4>
+                <p>
+                    Después de limpiar las piezas, procedimos al ensamblaje. La bisagra flexible funcionó perfectamente, permitiendo que la pared lateral se curvara y encajara a presión (press-fit) en las ranuras de la base. La tapa cerró con las pestañas de encastre, completando el prototipo.
+                </p>
+
+                <img src="../images/WhatsApp Image 2025-11-03 at 16.32.33 (1).jpeg" alt="Caja circular de BlankTrack ensamblada" class="content-image image-center" style="max-width: 600px;">
+                <p class="image-caption">El prototipo final. Se puede ver el detalle del grabado y la curvatura de la pared.</p>
+
+                <hr class="section-divider">
+
+                <h3>3. La Conexión: ¿Qué tiene que ver esto con "Posture"?</h3>
+                <p>
+                    Este ejercicio no fue solo para fabricar una caja. Fue la práctica esencial que necesitábamos para nuestro proyecto <strong>Posture</strong>.
+                </p>
+                <p>
+                    Lo que aprendimos aquí sobre <strong>tolerancias, kerf (material quemado), encastres press-fit y bisagras flexibles</strong> fue la base directa para diseñar la carcasa de nuestro prototipo final. Aunque "Posture" combina impresión 3D y corte láser (como se ve en la Semana 10), esta práctica nos dio la confianza y la habilidad para diseñar piezas 2D que se ensamblan en un objeto 3D funcional.
+                </p>
+
+                <img src="../images/laser-corte.png" alt="Layout de corte láser para la carcasa de Posture" class="content-image image-center" style="max-width: 600px;">
+                <p class="image-caption">El layout 2D para la carcasa de "Posture", un diseño que fue posible gracias a la práctica de esta semana.</p>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>POSTURE</h3>
+                <p>Proyecto de Investigación e Innovación Tecnológica</p>
+                <p>Tecsup 2025</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navegación</h4>
+                <ul>
+                    <li><a href="../index.html#intro">Introducción</a></li>
+                    <li><a href="../index.html#concepto">Concepto</a></li>
+                    <li><a href="../index.html#semanas">Semanas</a></li>
+                    <li><a href="../index.html#integrantes">Integrantes</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contacto</h4>
+                <p>deivid.flores@tecsup.edu.pe</p>
+                <p>bonifacio.zevillano@tecsup.edu.pe</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Posture. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    
+</body>
+</html>

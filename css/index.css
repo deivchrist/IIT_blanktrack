@@ -4,7 +4,7 @@
 
 /* SECCIÓN HERO */
 .hero-section {
-    height: calc(100vh - 70px);
+    height: 100vh; /* <-- ASEGÚRATE DE QUE SEA 100vh */
     background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('../images/hero-background.jpg');
     background-size: cover; 
     background-position: center; 
@@ -34,6 +34,30 @@
 .hero-content p {
     font-size: 1.1rem;
     font-weight: 300;
+}
+
+/* ============================================= */
+/* BOTÓN HERO (+ INFO)                           */
+/* ============================================= */
+
+.hero-button {
+    /* TAREA 3: Estilo del botón "+ Info" */
+    display: inline-block;
+    margin-top: 2rem;
+    padding: 0.75rem 1.75rem;
+    background-color: rgba(20, 20, 20, 0.7); /* Fondo oscuro semi-transparente */
+    border: 2px solid #ffffff; /* Borde blanco */
+    border-radius: 8px; /* Esquinas redondeadas como en la captura */
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.hero-button:hover {
+    background-color: #ffffff; /* Se invierten los colores al pasar el mouse */
+    color: #000000;
 }
 
 /* ESTILOS DE TEXTO (PARA .container EN INDEX) */
@@ -78,13 +102,21 @@
     gap: 1.5rem; 
 }
 
+.semana-card-link {
+    text-decoration: none; 
+    color: inherit; 
+    display: block; /* Asegura que la tarjeta completa sea clickeable */
+}
+
 .semana-card {
     position: relative; 
     overflow: hidden; 
     border-radius: 8px; 
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); 
+    background: #ffffff;
+    border: 1px solid #e0e0e0; /* Borde sutil */
+    box-shadow: none;
     transition: transform 0.3s ease, box-shadow 0.3s ease; 
-    aspect-ratio: 4 / 3;
+    /* Quitamos aspect-ratio para que el contenido defina la altura */
 }
 
 .semana-card:hover {
@@ -94,32 +126,27 @@
 
 .semana-card img {
     width: 100%; 
-    height: 100%;
+    height: 220px; /* Altura fija para la imagen */
     object-fit: cover; 
     display: block; 
     object-position: center;
+    border-bottom: 1px solid #e0e0e0; /* Línea divisoria */
 }
 
 .card-overlay {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    background-color: #000000;
-    color: #ffffff; 
+    /* Ya no es una superposición (overlay) */
+    position: static; /* <-- CAMBIO CLAVE */
+    background-color: #ffffff;
+    color: #000000; 
     padding: 1.2rem;
     text-align: left;
 }
 
 .card-overlay h3 {
     margin: 0; 
-    font-size: 1.3rem;
+    font-size: 1.1rem; /* Un poco más pequeño para el estilo minimalista */
+    font-weight: 600;  /* Más énfasis */
     text-transform: uppercase;
-}
-
-a.semana-card-link {
-    text-decoration: none; 
-    color: inherit; 
 }
 
 @media (max-width: 992px) {
@@ -131,6 +158,9 @@ a.semana-card-link {
 @media (max-width: 768px) {
     .semanas-grid {
         grid-template-columns: 1fr;
+    }
+    .semana-card img {
+        height: 250px;
     }
 }
 
@@ -145,15 +175,16 @@ a.semana-card-link {
 
 .integrante-card {
     background-color: #ffffff;
+    border: 1px solid #e0e0e0; /* Borde sutil como en fablableon.org */
     border-radius: 8px; 
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); 
+    box-shadow: none; /* Quitamos la sombra para un look más "flat" */
     overflow: hidden; 
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .integrante-card:hover {
     transform: translateY(-5px); 
-    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1); /* Sombra solo al hacer hover */
 }
 
 .profile-pic {
@@ -165,8 +196,9 @@ a.semana-card-link {
 }
 
 .integrante-info {
-    background-color: #000000; 
-    color: #ffffff; 
+    /* ESTE ES EL CAMBIO PRINCIPAL */
+    background-color: #ffffff; /* Fondo blanco */
+    color: #000000;           /* Texto negro */
     padding: 1.5rem;
     text-align: left; 
 }
@@ -180,7 +212,7 @@ a.semana-card-link {
 .integrante-info p {
     margin: 0;
     font-size: 1rem;
-    color: #cccccc; 
+    color: #555; /* Texto gris oscuro, no claro */
 }
 
 @media (max-width: 768px) {

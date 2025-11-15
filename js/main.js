@@ -1,15 +1,19 @@
 /* ============================================= */
-/* JAVASCRIPT - SMOOTH SCROLL CON OFFSET         */
+/* JAVASCRIPT PRINCIPAL DEL SITIO                */
 /* ============================================= */
 
 // Esperamos a que todo el contenido del DOM (HTML) esté cargado
 document.addEventListener("DOMContentLoaded", function() {
 
+    /* ============================================= */
+    /* BLOQUE 1: SMOOTH SCROLL CON OFFSET         */
+    /* ============================================= */
+
     // 1. Definimos la altura de nuestro header fijo (70px)
+    //    Esto es para el cálculo del 'smooth scroll'.
     const headerOffset = 70;
 
     // 2. Seleccionamos TODOS los enlaces <a> que su 'href' comience con '#'
-    // (Esto es para los enlaces de la misma página, como #intro, #concepto, etc.)
     const links = document.querySelectorAll('a[href^="#"]');
 
     // 3. Recorremos cada enlace y le agregamos un "escuchador" de clics
@@ -37,6 +41,7 @@ document.addEventListener("DOMContentLoaded", function() {
                     
                     // La posición final es:
                     // Posición actual + Posición del objetivo - El offset del header
+                    // Usamos 70 como offset genérico para los clics
                     const finalPosition = targetPosition + currentPosition - headerOffset;
 
                     // 7. Realizamos el scroll suave a la posición calculada
@@ -47,5 +52,30 @@ document.addEventListener("DOMContentLoaded", function() {
                 }
             }
         });
-    });
-});
+    }); // <-- Fin del forEach de links
+
+    
+    /* ============================================= */
+    /* BLOQUE 2: CAMBIO DE HEADER AL HACER SCROLL    */
+    /* ============================================= */
+
+    const header = document.querySelector('.main-header');
+    
+    // Define cuántos píxeles debe bajar el usuario antes de que cambie el header
+    const triggerPoint = 100; // 100px es un buen punto de partida.
+
+    // Comprobamos si el header existe antes de añadir el 'listener'
+    if (header) {
+        window.addEventListener('scroll', function() {
+            // Si el usuario ha bajado más que el triggerPoint...
+            if (window.scrollY > triggerPoint) {
+                // ...añadimos la clase 'scrolled'
+                header.classList.add('scrolled');
+            } else {
+                // ...sino, la quitamos
+                header.classList.remove('scrolled');
+            }
+        });
+    }
+
+}); // <-- ESTE ES EL CIERRE FINAL DEL "DOMContentLoaded"
